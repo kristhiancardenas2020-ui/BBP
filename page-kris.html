@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBP - Better Brake Parts | Especialistas en Frenos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bbp-blue: #003399;
+            --bbp-blue-light: #0044cc;
+            --bbp-blue-dark: #002266;
+            --accent-red: #e63946;
+            --text-dark: #1a1a1a;
+            --text-gray: #666;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--white);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+
+        .header-top {
+            background: var(--bbp-blue);
+            color: var(--white);
+            padding: 0.5rem 0;
+            font-size: 0.875rem;
+        }
+
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+
+        .header-top-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+
+        .header-top-info {
+            display: flex;
+            gap: 2rem;
+        }
+
+
+        .header-top-info span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+
+        .header-main {
+            padding: 1rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+
+        .logo-circle {
+            width: 60px;
+            height: 60px;
+            background: var(--bbp-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            position: relative;
+        }
+
+
+        .logo-circle::after {
+            content: '®';
+            position: absolute;
+            top: 12px;
+            right: 8px;
+            font-size: 0.6rem;
+        }
+
+
+        .logo-text h1 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--bbp-blue);
+            line-height: 1;
+        }
+
+
+        .logo-text span {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--bbp-blue);
+            transition: width 0.3s;
+        }
+
+
+        nav a:hover {
+            color: var(--bbp-blue);
+        }
+
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+
+        .cart-btn {
+            position: relative;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            color: var(--text-dark);
+            transition: color 0.3s;
+        }
+
+
+        .cart-btn:hover {
+            color: var(--bbp-blue);
+        }
+
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--accent-red);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        .btn-primary {
+            background: var(--bbp-blue);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+
+        .btn-primary:hover {
+            background: var(--bbp-blue-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 51, 153, 0.2);
+        }
+
+
+        /* Hero Section */
+        .hero {
+            margin-top: 120px;
+            background: linear-gradient(135deg, var(--bbp-blue) 0%, var(--bbp-blue-dark) 100%);
+            color: white;
+            padding: 6rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+        }
+
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+
+        .hero-text h2 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+
+        .hero-text p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+
+        .stat {
+            text-align: center;
+        }
+
+
+        .stat-number {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: block;
+        }
+
+
+        .stat-label {
+            font-size: 0.875rem;
+            opacity: 0.8;
+        }
+
+
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+
+        .hero-image-placeholder {
+            width: 100%;
+            max-width: 500px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+
+        /* Features Bar */
+        .features-bar {
+            background: var(--white);
+            padding: 2rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+        }
+
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--bg-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bbp-blue);
+            font-size: 1.5rem;
+        }
+
+
+        .feature-text h4 {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+
+        .feature-text p {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+        }
+
+
+        /* Catalog Section */
+        .catalog {
+            padding: 5rem 0;
+            background: var(--bg-light);
+        }
+
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+
+        .section-header h3 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+
+        .section-header p {
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+
+        .catalog-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid #e5e7eb;
+            background: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: var(--text-gray);
+        }
+
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: var(--bbp-blue);
+            background: var(--bbp-blue);
+            color: white;
+        }
+
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--accent-red);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+
+        .product-image {
+            height: 200px;
+            background: var(--bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+
+        .product-image-placeholder {
+            width: 80%;
+            height: 80%;
+            background: linear-gradient(135deg, #e0e0e0 0%, #f0f0f0 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+
+        .product-category {
+            font-size: 0.75rem;
+            color: var(--bbp-blue);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+
+        .product-name {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+
+        .product-code {
+            font-size: 0.875rem;
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+        }
+
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+
+        .product-price {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--bbp-blue);
+        }
+
+
+        .product-price .currency {
+            font-size: 0.875rem;
+            color: var(--text-gray);
+        }
+
+
+        .add-to-cart {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: var(--bbp-blue);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+
+        .add-to-cart:hover {
+            background: var(--bbp-blue-light);
+            transform: scale(1.1);
+        }
+
+
+        /* Services Section */
+        .services {
+            padding: 5rem 0;
+            background: white;
+        }
+
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+
+        .service-card {
+            background: var(--bg-light);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+
+        .service-card:hover {
+            border-color: var(--bbp-blue);
+            transform: translateY(-5px);
+        }
+
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--bbp-blue);
+            box-shadow: var(--shadow);
+        }
+
+
+        .service-card h4 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+
+        .service-card p {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+
+        .service-hours {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+
+        /* Cart Sidebar */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+
+        .cart-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            max-width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 2001;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+
+        .cart-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+
+        .cart-header h3 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-gray);
+            transition: color 0.3s;
+        }
+
+
+        .close-cart:hover {
+            color: var(--text-dark);
+        }
+
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+
+
+        .cart-empty {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-gray);
+        }
+
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            background: var(--bg-light);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: #999;
+        }
+
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+
+        .cart-item-name {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            font-size: 0.95rem;
+        }
+
+
+        .cart-item-price {
+            color: var(--bbp-blue);
+            font-weight: 700;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+
+        .qty-btn {
+            width: 24px;
+            height: 24px;
+            border: 1px solid #e5e7eb;
+            background: white;
+            cursor: pointer;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+
+        .remove-item {
+            color: var(--accent-red);
+            cursor: pointer;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            background: var(--bg-light);
+        }
+
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+
+        .cart-total-price {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.5rem;
+            color: var(--bbp-blue);
+        }
+
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--bbp-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+
+        .checkout-btn:hover {
+            background: var(--bbp-blue-light);
+        }
+
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+
+        .footer-brand .logo-circle {
+            background: white;
+            color: var(--bbp-blue);
+            margin-bottom: 1rem;
+        }
+
+
+        .footer-brand p {
+            color: #999;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+
+        .footer-section h4 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+
+        .footer-section li {
+            margin-bottom: 0.75rem;
+        }
+
+
+        .footer-section a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #666;
+            font-size: 0.875rem;
+        }
+
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--text-dark);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 3000;
+        }
+
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+
+        .toast-icon {
+            color: #4ade80;
+        }
+
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+
+            .hero-text p {
+                margin: 0 auto 2rem;
+            }
+
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+
+        @media (max-width: 768px) {
+            .header-top-info {
+                display: none;
+            }
+
+
+            nav {
+                display: none;
+            }
+
+
+            .hero-text h2 {
+                font-size: 2.5rem;
+            }
+
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .cart-sidebar {
+                width: 100%;
+            }
+        }
+
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        .animate-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+
+
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-content">
+                    <div class="header-top-info">
+                        <span>📍 Gran Avenida 7335, La Cisterna</span>
+                        <span>📞 +56 2 2555 1234</span>
+                        <span>🕐 Lun-Vie: 08:30-18:00 | Sáb: 08:30-14:00</span>
+                    </div>
+                    <div>Envío gratis en compras sobre $50.000</div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="header-main">
+                <div class="logo">
+                    <div class="logo-circle">BBP</div>
+                    <div class="logo-text">
+                        <h1>BBP</h1>
+                        <span>BETTER BRAKE PARTS</span>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#catalogo">Catálogo</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <button class="cart-btn" onclick="toggleCart()">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M9 2L6 7H3L5.5 20H18.5L21 7H18L15 2H9Z"></path>
+                            <path d="M9 11V17M15 11V17"></path>
+                        </svg>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                    <a href="#catalogo" class="btn-primary">Ver Catálogo</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text animate-in">
+                    <h2>Seguridad en cada frenada</h2>
+                    <p>Especialistas en sistemas de frenado para vehículos livianos y comerciales. Calidad garantizada con los mejores repuestos del mercado.</p>
+                    <a href="#catalogo" class="btn-primary" style="font-size: 1.1rem; padding: 1rem 2rem;">
+                        Explorar Productos
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M5 12H19M19 12L12 5M19 12L12 19"></path>
+                        </svg>
+                    </a>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number">15+</span>
+                            <span class="stat-label">Años de experiencia</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">50k+</span>
+                            <span class="stat-label">Clientes satisfechos</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">99%</span>
+                            <span class="stat-label">Repuestos disponibles</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image animate-in">
+                    <div class="hero-image-placeholder">
+                        [Imagen: Sistema de frenos / Disco y balata]
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Features Bar -->
+    <div class="features-bar">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🚚</div>
+                    <div class="feature-text">
+                        <h4>Envío Rápido</h4>
+                        <p>Despacho en 24-48 hrs</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <div class="feature-text">
+                        <h4>Garantía Total</h4>
+                        <p>12 meses en todos los productos</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔧</div>
+                    <div class="feature-text">
+                        <h4>Serviteca</h4>
+                        <p>Instalación profesional</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💬</div>
+                    <div class="feature-text">
+                        <h4>Soporte Técnico</h4>
+                        <p>Asesoría especializada</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Catalog Section -->
+    <section class="catalog" id="catalogo">
+        <div class="container">
+            <div class="section-header">
+                <h3>Catálogo de Productos</h3>
+                <p>Encuentra los mejores repuestos para el sistema de frenado de tu vehículo. Compatibilidad garantizada con todas las marcas.</p>
+            </div>
+
+
+            <div class="catalog-filters">
+                <button class="filter-btn active" onclick="filterProducts('all')">Todos</button>
+                <button class="filter-btn" onclick="filterProducts('balatas')">Balatas</button>
+                <button class="filter-btn" onclick="filterProducts('discos')">Discos</button>
+                <button class="filter-btn" onclick="filterProducts('tambores')">Tambores</button>
+                <button class="filter-btn" onclick="filterProducts('liquidos')">Líquidos</button>
+                <button class="filter-btn" onclick="filterProducts('accesorios')">Accesorios</button>
+            </div>
+
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be injected here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Services Section -->
+    <section class="services" id="servicios">
+        <div class="container">
+            <div class="section-header">
+                <h3>Nuestros Servicios</h3>
+                <p>Además de venta de repuestos, contamos con servicio técnico especializado para la instalación y mantenimiento de tu sistema de frenos.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h4>Cambio de Balatas</h4>
+                    <p>Servicio completo de inspección y reemplazo de balatas delanteras y traseras con repuestos de primera calidad.</p>
+                    <div class="service-hours">
+                        <strong>Horario:</strong><br>
+                        Lun-Vie: 08:30 - 18:00<br>
+                        Sábado: 08:30 - 14:00
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⚙️</div>
+                    <h4>Rectificación de Discos</h4>
+                    <p>Maquinado profesional de discos de freno para recuperar su superficie y garantizar un frenado óptimo.</p>
+                    <div class="service-hours">
+                        <strong>Tiempo estimado:</strong><br>
+                        2-3 horas dependiendo del estado
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🛡️</div>
+                    <h4>Revisión Completa</h4>
+                    <p>Chequeo integral del sistema de frenado: cilindros, mangueras, líquido de frenos y más.</p>
+                    <div class="service-hours">
+                        <strong>Incluye:</strong><br>
+                        Diagnóstico computarizado
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M9 2L6 7H3L5.5 20H18.5L21 7H18L15 2H9Z"></path>
+                </svg>
+                Tu Carrito
+            </h3>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <p>Tu carrito está vacío</p>
+                <p style="font-size: 0.875rem; margin-top: 0.5rem;">Agrega productos para comenzar</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="cart-total-price" id="cartTotal">$0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Proceder al Pago</button>
+        </div>
+    </div>
+
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✓</span>
+        <span id="toastMessage">Producto agregado al carrito</span>
+    </div>
+
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo-circle">BBP</div>
+                    <p>Better Brake Parts - Especialistas en sistemas de frenado. Comprometidos con tu seguridad y la de tu familia en cada kilómetro.</p>
+                    <p style="color: white; font-weight: 600;">Gran Avenida 7335<br>La Cisterna, Santiago</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Productos</h4>
+                    <ul>
+                        <li><a href="#">Balatas Cerámicas</a></li>
+                        <li><a href="#">Discos de Freno</a></li>
+                        <li><a href="#">Tambores</a></li>
+                        <li><a href="#">Líquido de Frenos</a></li>
+                        <li><a href="#">Kits de Freno</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Servicios</h4>
+                    <ul>
+                        <li><a href="#">Serviteca</a></li>
+                        <li><a href="#">Cambio de Balatas</a></li>
+                        <li><a href="#">Rectificación</a></li>
+                        <li><a href="#">Diagnóstico</a></li>
+                        <li><a href="#">Mantenimiento</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li><a href="tel:+56225551234">+56 2 2555 1234</a></li>
+                        <li><a href="mailto:ventas@bbp.cl">ventas@bbp.cl</a></li>
+                        <li><a href="#">WhatsApp</a></li>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Better Brake Parts. Todos los derechos reservados.</p>
+                <p>Diseñado para profesionales del frenado</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        // Product Data
+        const products = [
+            { id: 1, name: "Balatas Cerámicas Delanteras", category: "balatas", code: "BBP-BC-001", price: 45000, badge: "Más Vendido" },
+            { id: 2, name: "Disco de Freno Ventilado", category: "discos", code: "BBP-DV-205", price: 38900 },
+            { id: 3, name: "Balatas Traseras Semimetálicas", category: "balatas", code: "BBP-BS-102", price: 32500 },
+            { id: 4, name: "Líquido de Frenos DOT 4", category: "liquidos", code: "BBP-LD4-500", price: 8900, badge: "Oferta" },
+            { id: 5, name: "Tambor de Freno Trasero", category: "tambores", code: "BBP-TT-301", price: 42500 },
+            { id: 6, name: "Kit de Freno Completo Delantero", category: "accesorios", code: "BBP-KC-901", price: 78900, badge: "Kit" },
+            { id: 7, name: "Disco de Freno Sólido", category: "discos", code: "BBP-DS-210", price: 29900 },
+            { id: 8, name: "Balatas Cerámicas Traseras", category: "balatas", code: "BBP-BC-002", price: 41500 },
+            { id: 9, name: "Cilindro de Freno Principal", category: "accesorios", code: "BBP-CM-401", price: 55900 },
+            { id: 10, name: "Líquido de Frenos DOT 3", category: "liquidos", code: "BBP-LD3-500", price: 6500 },
+            { id: 11, name: "Pastillas de Freno Performance", category: "balatas", code: "BBP-BP-501", price: 62500, badge: "Premium" },
+            { id: 12, name: "Sensor de Desgaste", category: "accesorios", code: "BBP-SD-701", price: 12500 }
+        ];
+
+
+        // Cart State
+        let cart = JSON.parse(localStorage.getItem('bbp_cart')) || [];
+
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts('all');
+            updateCartUI();
+        });
+
+
+        // Render Products
+        function renderProducts(filter) {
+            const grid = document.getElementById('productsGrid');
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+            
+            grid.innerHTML = filtered.map(product => `
+                <div class="product-card" data-category="${product.category}">
+                    ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
+                    <div class="product-image">
+                        <div class="product-image-placeholder">[IMG ${product.code}]</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${product.category.toUpperCase()}</div>
+                        <h4 class="product-name">${product.name}</h4>
+                        <p class="product-code">Código: ${product.code}</p>
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="currency">$</span>${product.price.toLocaleString('es-CL')}
+                            </div>
+                            <button class="add-to-cart" onclick="addToCart(${product.id})" title="Agregar al carrito">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M12 5V19M5 12H19"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+
+        // Filter Products
+        function filterProducts(category) {
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase().includes(category) || (category === 'all' && btn.textContent === 'Todos')) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Animate grid
+            const grid = document.getElementById('productsGrid');
+            grid.style.opacity = '0';
+            setTimeout(() => {
+                renderProducts(category);
+                grid.style.opacity = '1';
+            }, 200);
+        }
+
+
+        // Add to Cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            saveCart();
+            updateCartUI();
+            showToast(`${product.name} agregado al carrito`);
+        }
+
+
+        // Remove from Cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveCart();
+            updateCartUI();
+        }
+
+
+        // Update Quantity
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    saveCart();
+                    updateCartUI();
+                }
+            }
+        }
+
+
+        // Save Cart to LocalStorage
+        function saveCart() {
+            localStorage.setItem('bbp_cart', JSON.stringify(cart));
+        }
+
+
+        // Update Cart UI
+        function updateCartUI() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+            
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="cart-empty">
+                        <p>Tu carrito está vacío</p>
+                        <p style="font-size: 0.875rem; margin-top: 0.5rem;">Agrega productos para comenzar</p>
+                    </div>
+                `;
+                cartTotal.textContent = '$0';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-image">IMG</div>
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">$${item.price.toLocaleString('es-CL')}</div>
+                            <div class="cart-item-quantity">
+                                <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                                <span>${item.quantity}</span>
+                                <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                            </div>
+                            <div class="remove-item" onclick="removeFromCart(${item.id})">
+                                ✕ Eliminar
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                cartTotal.textContent = '$' + total.toLocaleString('es-CL');
+            }
+        }
+
+
+        // Toggle Cart
+        function toggleCart() {
+            document.getElementById('cartOverlay').classList.toggle('active');
+            document.getElementById('cartSidebar').classList.toggle('active');
+        }
+
+
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('Tu carrito está vacío');
+                return;
+            }
+            alert('Redirigiendo al proceso de pago...\n\nTotal: ' + document.getElementById('cartTotal').textContent);
+        }
+
+
+        // Show Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+
+        // Header Scroll Effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+            } else {
+                header.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
